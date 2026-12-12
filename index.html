@@ -4,6 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trenzas Protectoras para Cuna | Cotizador Online</title>
+  <meta name="description" content="Trenzas protectoras hechas a mano en Bogotá. Cotiza en línea y pide por WhatsApp.">
+  <!-- Vista previa al compartir: cambia TU-PAGINA.vercel.app por tu dirección real -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Trenzas protectoras hechas a mano">
+  <meta property="og:description" content="Escoge gadejos y metros, cotiza y pide por WhatsApp. En Bogotá y envíos fuera de la ciudad.">
+  <meta property="og:url" content="https://TU-PAGINA.vercel.app/">
+  <meta property="og:image" content="https://TU-PAGINA.vercel.app/imagenes/vista-previa.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -16,12 +26,31 @@
     <div class="mt-3 inline-block bg-pink-50 text-pink-700 text-xs md:text-sm font-semibold px-3 py-1 rounded-full border border-pink-200">
       ⏱️ Tiempo de elaboración: 2 a 3 días hábiles (según demanda)
     </div>
+    <img src="imagenes/portada.jpg" alt="Trenza protectora lila y durazno con cojín de nube bordado" class="mt-4 mx-auto w-full max-w-md h-56 md:h-80 object-cover rounded-2xl">
+    <p class="mt-2 text-sm font-semibold text-gray-700">⭐ 4,8 de 5 en 49 opiniones de Facebook Marketplace</p>
   </header>
 
   <main class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
     
+    <!-- GALERÍA DINÁMICA POR GADEJOS -->
+      <div class="lg:col-span-12 min-w-0 bg-white p-5 rounded-2xl shadow-md border border-gray-100">
+        <div class="flex justify-between items-center mb-3">
+          <h3 id="titulo-galeria" class="font-bold text-gray-800 text-base">📷 Referencias de 3 Gadejos</h3>
+          <span class="text-xs bg-pink-100 text-pink-700 px-2 py-1 rounded-lg font-semibold">Haz clic para ampliar</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 mb-3">
+          <button type="button" data-g="3" onclick="cambiarGadejo(3)" class="btn-tab border rounded-lg py-2 text-sm font-semibold">3 gadejos</button>
+          <button type="button" data-g="4" onclick="cambiarGadejo(4)" class="btn-tab border rounded-lg py-2 text-sm font-semibold">4 gadejos</button>
+          <button type="button" data-g="5" onclick="cambiarGadejo(5)" class="btn-tab border rounded-lg py-2 text-sm font-semibold">5 gadejos</button>
+        </div>
+        <p class="text-xs text-gray-500 mb-3">Fotos reales de los modelos fabricados<span class="lg:hidden">. Desliza para ver más</span>:</p>
+        <div id="galeria" class="flex gap-3 overflow-x-auto snap-x snap-mandatory p-1 lg:grid lg:grid-cols-4">
+          <!-- Las fotos se cargan automáticamente según el gadejo -->
+        </div>
+      </div>
+
     <!-- COLUMNA IZQUIERDA: CALCULADORA DE COTIZACIÓN -->
-    <section class="lg:col-span-5 bg-white p-6 rounded-2xl shadow-md border border-pink-100 flex flex-col justify-between">
+    <section class="lg:col-span-5 min-w-0 bg-white p-6 rounded-2xl shadow-md border border-pink-100 flex flex-col justify-between">
       <div>
         <h2 class="text-xl font-bold text-gray-800 mb-4 pb-2 border-b">📐 Cotizador de Trenza</h2>
         
@@ -29,9 +58,9 @@
         <div class="mb-4">
           <label class="block text-sm font-semibold text-gray-700 mb-2">1. Selecciona el tipo de gadejo:</label>
           <div class="grid grid-cols-3 gap-2">
-            <button onclick="cambiarGadejo(3, this)" class="btn-gadejo border-2 border-pink-500 bg-pink-50 text-pink-700 font-bold py-2 rounded-xl text-center text-sm shadow-sm">3 Gadejos<br><span class="text-xs font-normal">$45k/m</span></button>
-            <button onclick="cambiarGadejo(4, this)" class="btn-gadejo border-2 border-gray-200 text-gray-600 hover:border-pink-300 font-bold py-2 rounded-xl text-center text-sm">4 Gadejos<br><span class="text-xs font-normal">$55k/m</span></button>
-            <button onclick="cambiarGadejo(5, this)" class="btn-gadejo border-2 border-gray-200 text-gray-600 hover:border-pink-300 font-bold py-2 rounded-xl text-center text-sm">5 Gadejos<br><span class="text-xs font-normal">$70k/m</span></button>
+            <button type="button" data-g="3" onclick="cambiarGadejo(3)" class="btn-gadejo border-2 border-pink-500 bg-pink-50 text-pink-700 font-bold py-2 rounded-xl text-center text-sm shadow-sm">3 Gadejos<br><span class="text-xs font-normal">$45k/m</span></button>
+            <button type="button" data-g="4" onclick="cambiarGadejo(4)" class="btn-gadejo border-2 border-gray-200 text-gray-600 hover:border-pink-300 font-bold py-2 rounded-xl text-center text-sm">4 Gadejos<br><span class="text-xs font-normal">$55k/m</span></button>
+            <button type="button" data-g="5" onclick="cambiarGadejo(5)" class="btn-gadejo border-2 border-gray-200 text-gray-600 hover:border-pink-300 font-bold py-2 rounded-xl text-center text-sm">5 Gadejos<br><span class="text-xs font-normal">$70k/m</span></button>
           </div>
         </div>
 
@@ -42,7 +71,7 @@
             <input type="number" id="metros" value="1" min="0.5" step="0.5" oninput="calcularTotal()" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-400 focus:outline-none text-lg font-bold text-center">
             <span class="font-semibold text-gray-600">Metros</span>
           </div>
-          <p class="text-[11px] text-gray-500 mt-1">💡 Ejemplo: Una cuna de 1.9m x 1m necesita aprox. 4.7 metros para todo el contorno.</p>
+          <p class="text-[11px] text-gray-500 mt-1">💡 Ejemplo: Una cama de 1,9 m x 1 m necesita aprox. 5,5 metros para todo el contorno.</p>
         </div>
 
         <!-- 3. Cojines adicionales -->
@@ -81,13 +110,18 @@
       </div>
 
       <!-- Botón Pedido por WhatsApp -->
+      <div class="mb-3">
+        <label for="nombre" class="block text-sm font-semibold text-gray-700 mb-1">Tu nombre</label>
+        <input type="text" id="nombre" autocomplete="name" maxlength="60" placeholder="Ej: Laura Gómez" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-400 focus:outline-none">
+      </div>
+      <p id="error-pedido" role="alert" class="hidden mb-3 text-sm font-semibold text-red-600"></p>
       <button onclick="enviarWhatsApp()" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-xl shadow-lg transition duration-200 text-center flex items-center justify-center gap-2">
         <span>💬</span> Enviar Pedido / Consultar por WhatsApp
       </button>
     </section>
 
     <!-- COLUMNA DERECHA: INFORMACIÓN, MEDIDAS Y GALERÍA DINÁMICA -->
-    <section class="lg:col-span-7 space-y-6">
+    <section class="lg:col-span-7 min-w-0 space-y-6">
       
       <!-- CÓMO MEDIR TU CUNA -->
       <div class="bg-white p-5 rounded-2xl shadow-md border border-gray-100 text-sm space-y-2">
@@ -96,7 +130,7 @@
         </h3>
         <p class="text-gray-600">
           Mide los lados de la cuna que deseas cubrir (cabecera, pie y laterales). Suma las longitudes de los lados que tendrán protección. 
-          <br><em>Ejemplo:</em> Si tu cuna mide 1.9m de largo por 1m de ancho y quieres rodearla por completo, necesitarás aproximadamente <strong>4.7 metros</strong>.
+          <br><em>Ejemplo:</em> Si tu cama mide 1,9 m de largo por 1 m de ancho y quieres rodearla por completo, necesitarás aproximadamente <strong>5,5 metros</strong> (un poco menos que el contorno, por el grosor de la trenza).
         </p>
       </div>
 
@@ -129,6 +163,25 @@
         </div>
       </div>
 
+      <!-- MATERIALES Y CUIDADOS -->
+      <div class="bg-white p-5 rounded-2xl shadow-md border border-gray-100 text-sm space-y-2 text-gray-600">
+        <h3 class="font-bold text-gray-800 text-base">🧺 Materiales y lavado</h3>
+        <p>Hechas en <strong>suavetina</strong> y rellenas de <strong>algodón sintético</strong>, que no retiene agua: su lavado es muy sencillo.</p>
+        <p class="text-xs">Seguridad: los pediatras no recomiendan poner protectores acolchados ni cojines en la cuna de un bebé, por riesgo de asfixia.</p>
+      </div>
+
+      <!-- OPINIONES -->
+      <div class="bg-white p-5 rounded-2xl shadow-md border border-gray-100 text-sm text-gray-600">
+        <h3 class="font-bold text-gray-800 text-base">⭐ Opiniones de clientes</h3>
+        <p class="mt-1"><strong class="text-2xl text-gray-800">4,8</strong> de 5 en 49 opiniones como vendedora en Facebook Marketplace.</p>
+        <p class="text-xs mb-2">45 de 5 estrellas, 2 de 4 y 2 de 1 (diciembre 2026). Las tres opiniones de abajo destacan la comunicación.</p>
+        <ul class="text-xs">
+          <li class="flex justify-between border-t py-2"><span class="font-semibold">Maria Piedad</span><span><span class="text-amber-500">★★★★★</span> · ago. 2026</span></li>
+          <li class="flex justify-between border-t py-2"><span class="font-semibold">Vanessa</span><span><span class="text-amber-500">★★★★★</span> · jun. 2026</span></li>
+          <li class="flex justify-between border-t py-2"><span class="font-semibold">Natalia</span><span><span class="text-amber-500">★★★★★</span> · may. 2026</span></li>
+        </ul>
+      </div>
+
       <!-- POLÍTICAS DE ENVÍO Y PAGO -->
       <div class="bg-white p-5 rounded-2xl shadow-md border border-gray-100 text-sm space-y-3">
         <h3 class="font-bold text-gray-800 text-base flex items-center gap-2">
@@ -152,18 +205,6 @@
             <span><strong>Medios de pago:</strong> Efectivo, Nequi, Daviplata y Bre-B.</span>
           </li>
         </ul>
-      </div>
-
-      <!-- GALERÍA DINÁMICA POR GADEJOS -->
-      <div class="bg-white p-5 rounded-2xl shadow-md border border-gray-100">
-        <div class="flex justify-between items-center mb-3">
-          <h3 id="titulo-galeria" class="font-bold text-gray-800 text-base">📷 Referencias de 3 Gadejos</h3>
-          <span class="text-xs bg-pink-100 text-pink-700 px-2 py-1 rounded-lg font-semibold">Haz clic para ampliar</span>
-        </div>
-        <p class="text-xs text-gray-500 mb-4">Fotos reales de los modelos fabricados:</p>
-        <div id="galeria" class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[380px] overflow-y-auto p-1">
-          <!-- Las fotos se cargan automáticamente según el gadejo -->
-        </div>
       </div>
 
     </section>
@@ -197,17 +238,26 @@
       5: 6  
     };
 
-    function cambiarGadejo(cantidad, elemento) {
+    function cambiarGadejo(cantidad) {
       gadejoSeleccionado = cantidad;
       
       document.querySelectorAll('.btn-gadejo').forEach(btn => {
         btn.className = 'btn-gadejo border-2 border-gray-200 text-gray-600 hover:border-pink-300 font-bold py-2 rounded-xl text-center text-sm';
       });
-      elemento.className = 'btn-gadejo border-2 border-pink-500 bg-pink-50 text-pink-700 font-bold py-2 rounded-xl text-center text-sm shadow-sm';
+      document.querySelector(`.btn-gadejo[data-g="${cantidad}"]`).className = 'btn-gadejo border-2 border-pink-500 bg-pink-50 text-pink-700 font-bold py-2 rounded-xl text-center text-sm shadow-sm';
+      marcarPestana(cantidad);
       
       document.getElementById('titulo-galeria').innerText = `📷 Referencias de ${cantidad} Gadejos`;
       cargarGaleria(cantidad);
       calcularTotal();
+    }
+
+    function marcarPestana(cantidad) {
+      document.querySelectorAll('.btn-tab').forEach(t => {
+        const activa = Number(t.dataset.g) === cantidad;
+        t.setAttribute('aria-pressed', activa);
+        t.className = 'btn-tab border rounded-lg py-2 text-sm font-semibold ' + (activa ? 'bg-pink-600 border-pink-600 text-white' : 'bg-white border-gray-200 text-gray-600');
+      });
     }
 
     function cargarGaleria(gadejos) {
@@ -218,7 +268,7 @@
 
       for (let i = 1; i <= totalFotos; i++) {
         const item = document.createElement('div');
-        item.className = 'relative group rounded-xl overflow-hidden border border-gray-200 aspect-square bg-gray-100 cursor-pointer';
+        item.className = 'relative group shrink-0 w-3/4 sm:w-1/3 lg:w-auto snap-start rounded-xl overflow-hidden border border-gray-200 aspect-square bg-gray-100 cursor-pointer';
         
         const rutaJpg = `imagenes/${gadejos}-gadejos/${i}.jpg`;
         const rutaJpeg = `imagenes/${gadejos}-gadejos/${i}.jpeg`;
@@ -238,9 +288,9 @@
 
     function calcularTotal() {
       const metros = parseFloat(document.getElementById('metros').value) || 0;
-      const nubeNorm = parseInt(document.getElementById('cojin-nube-norm').value) || 0;
-      const nubeGrand = parseInt(document.getElementById('cojin-nube-grand').value) || 0;
-      const otrasCojines = parseInt(document.getElementById('cojin-otras').value) || 0;
+      const nubeNorm = Math.max(0, parseInt(document.getElementById('cojin-nube-norm').value) || 0);
+      const nubeGrand = Math.max(0, parseInt(document.getElementById('cojin-nube-grand').value) || 0);
+      const otrasCojines = Math.max(0, parseInt(document.getElementById('cojin-otras').value) || 0);
 
       const precioMetro = PRECIOS_POR_METRO[gadejoSeleccionado];
       const costoTrenza = (metros > 0 ? metros : 0) * precioMetro;
@@ -270,14 +320,23 @@
     }
 
     function enviarWhatsApp() {
-      const metros = document.getElementById('metros').value;
-      const nubeNorm = parseInt(document.getElementById('cojin-nube-norm').value) || 0;
-      const nubeGrand = parseInt(document.getElementById('cojin-nube-grand').value) || 0;
-      const otrasCojines = parseInt(document.getElementById('cojin-otras').value) || 0;
+      const nombre = document.getElementById('nombre').value.trim();
+      const metros = parseFloat(document.getElementById('metros').value);
+      const error = document.getElementById('error-pedido');
+      let aviso = '', campo = '';
+      if (!(metros >= 0.5)) { aviso = 'Escribe al menos 0,5 metros.'; campo = 'metros'; }
+      else if (!nombre) { aviso = 'Escribe tu nombre para enviar el pedido.'; campo = 'nombre'; }
+      error.innerText = aviso;
+      error.classList.toggle('hidden', !aviso);
+      if (aviso) { document.getElementById(campo).focus(); return; }
+
+      const nubeNorm = Math.max(0, parseInt(document.getElementById('cojin-nube-norm').value) || 0);
+      const nubeGrand = Math.max(0, parseInt(document.getElementById('cojin-nube-grand').value) || 0);
+      const otrasCojines = Math.max(0, parseInt(document.getElementById('cojin-otras').value) || 0);
       const precioTotal = document.getElementById('precio-total').innerText;
       const incluyeNube = metros >= 3 ? ' (¡Incluye Cojín Nube de regalo!)' : '';
 
-      let mensaje = `Hola! Quisiera encargar o cotizar una trenza protectora:
+      let mensaje = `Hola! Soy ${nombre}. Quisiera encargar o cotizar una trenza protectora:
 • Gadejos: ${gadejoSeleccionado} Gadejos
 • Metros: ${metros} m${incluyeNube}`;
 
@@ -293,6 +352,7 @@
     }
 
     // Inicializar al cargar
+    marcarPestana(3);
     cargarGaleria(3);
     calcularTotal();
   </script>
